@@ -1,0 +1,58 @@
+# Core LLM + LangChain ecosystem
+langchain
+langchain-core
+langchain-community
+langgraph
+
+# LLM Providers
+langchain-groq
+
+# tools
+tavily
+
+# Web scraping
+beautifulsoup4
+requests
+lxml
+
+# Environment Variables
+python-dotenv
+
+# Async support (important for agents/tools)
+aiohttp
+
+# Data handling (optional but useful in pipelines)
+pandas
+
+# Logging / debugging (optional but recommended)
+rich
+
+# Retry + robustness
+tenacity
+
+# JSON handling improvements
+orjson
+
+# Typing support (helps in bigger projects)
+pydantic
+
+# Optional (for advanced parsing / HTML cleanup)
+html5lib
+
+# Text Processing
+tiktoken
+
+# API / App Layer (optional but common in RAG apps)
+fastapi
+uvicorn
+
+
+# Embedding Models
+pydantic
+
+# Document Loaders dependencies
+beautifulsoup4
+lxml
+
+
+
