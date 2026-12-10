@@ -1,58 +1,42 @@
-# Core LLM + LangChain ecosystem
-langchain
-langchain-core
-langchain-community
-langgraph
-
 # LLM Providers
 langchain-groq
 
-# tools
-tavily
+# Core LLM + LangChain ecosystem
+langchain>=0.2.0
+langchain-core>=0.2.0
+langchain-community>=0.2.0
+
+# Tavily Search Tool
+tavily-python>=0.3.0
 
 # Web scraping
-beautifulsoup4
-requests
-lxml
+beautifulsoup4>=4.12.0
+requests>=2.31.0
+lxml>=5.0.0
 
-# Environment Variables
-python-dotenv
+# Environment variables
+python-dotenv>=1.0.0
 
 # Async support (important for agents/tools)
-aiohttp
+aiohttp>=3.9.0
 
 # Data handling (optional but useful in pipelines)
-pandas
+pandas>=2.0.0
+
+# Token counting / text utils
+tiktoken>=0.6.0
 
 # Logging / debugging (optional but recommended)
-rich
+rich>=13.7.0
 
 # Retry + robustness
-tenacity
+tenacity>=8.2.0
 
 # JSON handling improvements
-orjson
+orjson>=3.9.0
 
 # Typing support (helps in bigger projects)
-pydantic
+pydantic>=2.5.0
 
 # Optional (for advanced parsing / HTML cleanup)
-html5lib
-
-# Text Processing
-tiktoken
-
-# API / App Layer (optional but common in RAG apps)
-fastapi
-uvicorn
-
-
-# Embedding Models
-pydantic
-
-# Document Loaders dependencies
-beautifulsoup4
-lxml
-
-
-
+html5lib>=1.1

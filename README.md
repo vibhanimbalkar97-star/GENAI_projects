@@ -41,8 +41,12 @@ Remember:
 
 
 ---------------------"Folder purpose"---------------------------
+backened/app/
 core/config.py   => Configuration
 Purpose:          Load API keys and environment variables from .env.
 
 core/llm.py      => LLM setup
 Purpose:          Create the LLM once and reuse it in all agents and chains.
+
+tools/web_search.py => Tool 1
+Purpose: Search the web using Tavily and return titles, URLs, and snippets.
