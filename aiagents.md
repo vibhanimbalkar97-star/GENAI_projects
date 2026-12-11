@@ -255,3 +255,22 @@ Different tasks need different agent designs. Here are common real-world scenari
 **Important:** These are common agent patterns, not completely separate categories. One agent can combine multiple patterns.
 
 **Your project example:** Your AI Research System uses a Multi-Agent approach because research requires multiple responsibilities: searching, reading, writing, and reviewing.
+
+### **Difference between&#x20;**`create_react_agent`**&#x20;and&#x20;**`create_agent`
+
+| `create_react_agent`                          | `create_agent`                                                         |
+| --------------------------------------------- | ---------------------------------------------------------------------- |
+| Older LangChain agent creation API.           | Newer LangChain agent creation API.                                    |
+| Explicitly creates a ReAct-style agent.       | Creates an agent using the newer unified API.                          |
+| Uses the Thought → Action → Observation loop. | Supports tool calling and agent reasoning through the newer framework. |
+
+**Interview-ready answer:**
+
+"`create_react_agent` is an older API specifically for creating ReAct agents, whereas `create_agent` is the newer unified LangChain API for building tool-using agents."
+
+**Hindi:**
+
+- `create_react_agent`: ReAct pattern wala agent banata hai.
+- `create_agent`: New API se tool-using agent banata hai.
+
+**Note:** In newer LangChain versions, prefer `create_agent` for new projects.
