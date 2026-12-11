@@ -50,3 +50,8 @@ Purpose:          Create the LLM once and reuse it in all agents and chains.
 
 tools/web_search.py => Tool 1
 Purpose: Search the web using Tavily and return titles, URLs, and snippets.
+         Fetching real time data.
+
+tools/scrape_url.py => Tool 2
+Purpose             : Extract readable webpage text from a URL.
+                      Extract data from url.
