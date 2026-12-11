@@ -68,6 +68,9 @@ Purpose                : Convert search results and scraped content into a struc
 agents/critic_agent.py =>
 Purpose                : Review the report and provide a quality score, strengths, and improvements.
 
+workflows/research_pipeline.py => 
+Purpose                         : Coordinate all agents and chains in the correct order.
+
 
 
 
