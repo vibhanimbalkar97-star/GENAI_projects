@@ -55,3 +55,22 @@ Purpose: Search the web using Tavily and return titles, URLs, and snippets.
 tools/scrape_url.py => Tool 2
 Purpose             : Extract readable webpage text from a URL.
                       Extract data from url.
+
+agents/search_agent.py =>
+Purpose                : Create an AI agent that decides when to use the web search tool.
+
+agents/reader_agent.py => 
+Purpose                : Create an AI agent that selects and scrapes relevant research URLs.
+
+agents/writer_agent.py =>
+Purpose                : Convert search results and scraped content into a structured research report.
+
+agents/critic_agent.py =>
+Purpose                : Review the report and provide a quality score, strengths, and improvements.
+
+
+
+
+
+
+why not use load env in agents, why take tools in []
