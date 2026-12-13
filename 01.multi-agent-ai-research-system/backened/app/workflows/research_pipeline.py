@@ -38,3 +38,10 @@ def run_research_pipeline(topic : str) -> dict:
         "topic"    : topic,
         "research" : research_combined
     })
+
+     # Step 4: Critic
+    state["feedback"] = critic_chain.invoke({
+        "report": state["report"]
+    })
+
+    return state

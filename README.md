@@ -71,6 +71,30 @@ Purpose                : Review the report and provide a quality score, strength
 workflows/research_pipeline.py => 
 Purpose                         : Coordinate all agents and chains in the correct order.
 
+backened/app/schemas/research.py =>
+Purpose                           : API request aur response ka expected data format define karna.
+
+backened/app/services/research_service.py=>
+Purpose: Research pipeline ko call karke report return karna.
+Note: run_research() ko apne existing pipeline function ke naam se replace karna.
+
+backened/app/api/routes/research.py =>
+Purpose: React se aane wale research topic ko receive karna aur final report return karna.
+
+backened/app/main.py =>
+Purpose: FastAPI application start karna, frontend access allow karna aur routes register karna.
+
+- Frontend: React + Vite + Tailwind CSS + Axios
+- Backend: Python + FastAPI + LangChain
+- Agents / workflow: Search → Reader → Writer → Critic
+- Communication: React sends a request to FastAPI, and FastAPI returns the research report.
+
+Main UI sections:
+1. Research topic input
+2. Start Research button
+3. Agent workflow progress
+4. Generated research report
+5. Research history
 
 
 
