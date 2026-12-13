@@ -1,0 +1,115 @@
+
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  color: #f8fafc;
+  background: #020617;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+
+/* Research Report Markdown Styling */
+
+.research-markdown {
+  color: #cbd5e1;
+  font-size: 15px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.research-markdown h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #60a5fa;
+  margin-top: 32px;
+  margin-bottom: 14px;
+}
+
+.research-markdown h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #e2e8f0;
+  margin-top: 24px;
+  margin-bottom: 10px;
+}
+
+.research-markdown strong {
+  color: #f8fafc;
+  font-weight: 700;
+}
+
+.research-markdown p {
+  margin-bottom: 16px;
+}
+
+.research-markdown ul {
+  list-style: disc;
+  padding-left: 24px;
+  margin: 16px 0;
+}
+
+.research-markdown ol {
+  list-style: decimal;
+  padding-left: 24px;
+  margin: 16px 0;
+}
+
+.research-markdown li {
+  margin-bottom: 8px;
+}
+
+.research-markdown a {
+  color: #60a5fa;
+  text-decoration: underline;
+}
+
+.research-markdown blockquote {
+  border-left: 4px solid #3b82f6;
+  background: #172033;
+  color: #cbd5e1;
+  padding: 16px;
+  margin: 20px 0;
+  border-radius: 8px;
+}
+
+.research-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+}
+
+.research-markdown th {
+  background: #1e293b;
+  color: #f1f5f9;
+  font-weight: 700;
+}
+
+.research-markdown td {
+  color: #cbd5e1;
+}
+
+.research-markdown th,
+.research-markdown td {
+  border: 1px solid #334155;
+  padding: 12px;
+  text-align: left;
+}
+
+.research-markdown tr:nth-child(even) {
+  background: #111827;
+}
+
+.research-markdown hr {
+  border-top: 1px solid #334155;
+  margin: 28px 0;
+}
