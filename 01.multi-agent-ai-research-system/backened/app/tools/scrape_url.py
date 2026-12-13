@@ -25,10 +25,12 @@ def scrape_url(url: str) -> str:
         ):
             tag.decompose()
 
-        return soup.get_text(
+        content =  soup.get_text(
             separator=" ",
             strip=True
-        )[:3000]
+        )
+
+        return f"Source: {url}\n{content[:5000]}"
 
     except Exception as e:
         return f"Could not scrape URL: {str(e)}"

@@ -3,10 +3,16 @@ from app.agents.reader_agent import build_read_agent
 from app.agents.writer_agent import writer_chain
 from app.agents.critic_agent import critic_chain
 
-def run_research_pipeline(topic : str) -> dict:
+def run_research_pipeline(topic : str, emit) -> dict:
     state = {}
 
     # step 1 : search
+    emit({
+        "type": "status",
+        "agent": "search",
+        "status": "running"
+    })
+
     search_agent   = build_search_agent()
 
     search_result = search_agent.invoke({
@@ -15,20 +21,44 @@ def run_research_pipeline(topic : str) -> dict:
 
     state['search_results'] = search_result["messages"][-1].content
 
+    emit({
+        "type": "status",
+        "agent": "search",
+        "status": "completed"
+    })
+
     # step 2 = read
+    emit({
+        "type": "status",
+        "agent": "reader",
+        "status": "running"
+    })
+
     reader_agent = build_read_agent()
 
     reader_result = reader_agent.invoke({
         "messages":[("user", 
             f"Based on the following search results about '{topic}', "
             f"pick the most relevant URL and scrape it for deeper content.\n\n"
-            f"Search Results:\n{state['search_results'][:800]}"
+            f"Search Results:\n{state['search_results'][:3000]}"
                      )]
     })
 
     state['scraped_content'] = reader_result["messages"][-1].content
 
+    emit({
+        "type": "status",
+        "agent": "reader",
+        "status": "completed"
+    })    
+
     # step - 3 writer chain
+    emit({
+        "type": "status",
+        "agent": "writer",
+        "status": "running"
+    })
+
     research_combined = (
         f"SEARCH RESULTS : \n {state['search_results']} \n\n"
         f"DETAILED SCRAPED CONTENT : \n {state['scraped_content']}"
@@ -39,9 +69,26 @@ def run_research_pipeline(topic : str) -> dict:
         "research" : research_combined
     })
 
+    emit({
+        "type": "status",
+        "agent": "writer",
+        "status": "completed"
+    })
+
      # Step 4: Critic
+    emit({
+        "type": "status",
+        "agent": "critic",
+        "status": "running"
+    })
     state["feedback"] = critic_chain.invoke({
         "report": state["report"]
+    })
+
+    emit({
+        "type": "status",
+        "agent": "critic",
+        "status": "completed"
     })
 
     return state

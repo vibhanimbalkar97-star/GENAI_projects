@@ -1,7 +1,6 @@
 from langchain_core.tools import tool
 from tavily import TavilyClient
 from app.core.config import TAVILY_API_KEY
-from rich import print
 
 tavily  = TavilyClient(api_key=TAVILY_API_KEY)
 
@@ -16,8 +15,7 @@ def web_search(query : str) -> str :
 
     for r in results['results']:
         out.append(
-            f"Title: {r['title']}\nURL: {r['url']}\nSnippet: {r['content'][:300]}\n"
+            f"Title: {r['title']}\nURL: {r['url']}\nSnippet: {r['content'][:500]}\n"
         )
 
     return "\n--------\n".join(out)
-print(web_search.invoke("news about AI jobs"))
