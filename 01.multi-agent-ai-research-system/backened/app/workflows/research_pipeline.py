@@ -45,14 +45,22 @@ def run_research_pipeline(topic : str, emit) -> dict:
     })
 
     reader_agent = build_read_agent()
+    print("DEBUG: Reader Agent started")
 
-    reader_result = reader_agent.invoke({
-        "messages":[("user", 
-            f"Based on the following search results about '{topic}', "
-            f"pick the most relevant URL and scrape it for deeper content.\n\n"
-            f"Search Results:\n{state['search_results'][:3000]}"
-                     )]
-    })
+    try:
+        reader_result = reader_agent.invoke({
+            "messages":[("user", 
+                f"Based on the following search results about '{topic}', "
+                f"pick the most relevant URL and scrape it for deeper content.\n\n"
+                f"Search Results:\n{state['search_results'][:3000]}"
+             )]
+        })
+        print("DEBUG: Reader Agent completed")
+        print("DEBUG: Reader result:", reader_result["messages"])
+
+    except Exception as e:
+        print("DEBUG: READER AGENT ERROR:", repr(e))
+        raise
 
     state['scraped_content'] = reader_result["messages"][-1].content
 
