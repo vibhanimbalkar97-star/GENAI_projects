@@ -86,7 +86,7 @@ def run_research_pipeline(topic : str, emit) -> dict:
         "topic"    : topic,
         "research" : research_combined
     })
-
+    print("DEBUG: Research data sent to Writer:", research_combined[:3000])
     emit({
         "type": "status",
         "agent": "writer",
