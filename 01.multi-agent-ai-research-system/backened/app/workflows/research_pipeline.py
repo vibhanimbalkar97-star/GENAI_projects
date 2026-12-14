@@ -20,9 +20,11 @@ def run_research_pipeline(topic : str, emit) -> dict:
             "messages" : [("user", f"Find recent, reliable and detailed information about: {topic}")]
         })
 
-    print("SEARCH URLS:", state["search_results"])
+    
     
     state['search_results'] = search_result["messages"][-1].content
+
+    print("SEARCH URLS:", state["search_results"])
 
     emit({
         "type": "status",
