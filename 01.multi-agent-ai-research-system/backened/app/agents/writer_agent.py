@@ -63,6 +63,7 @@ writer_prompt = ChatPromptTemplate.from_messages([
         - Do not write source names without URLs.
         - Never invent, guess, or generate fake URLs.
         - Do not include sources that have no URL in the research data.
+        - Use at least 5 reliable and relevant sources.
         - If no valid source URLs are available, write:
         "No verified source URLs available."
         """
