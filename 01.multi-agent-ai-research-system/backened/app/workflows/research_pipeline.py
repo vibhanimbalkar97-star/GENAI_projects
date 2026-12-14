@@ -2,6 +2,7 @@ from app.agents.search_agent import build_search_agent
 from app.agents.reader_agent import build_read_agent
 from app.agents.writer_agent import writer_chain
 from app.agents.critic_agent import critic_chain
+from app.tools.web_search import web_search
 
 def run_research_pipeline(topic : str, emit) -> dict:
     state = {}
@@ -15,9 +16,15 @@ def run_research_pipeline(topic : str, emit) -> dict:
 
     search_agent   = build_search_agent()
 
+    print("DEBUG: Search Agent started")
+    print("DEBUG: Search tool schema:", web_search.args_schema.model_json_schema())
+
     search_result = search_agent.invoke({
         "messages" : [("user", f"Find recent, reliable and detailed information about: {topic}")]
     })
+
+    print("DEBUG: Search Agent completed")
+    print("DEBUG: Search messages:", search_result["messages"])
 
     state['search_results'] = search_result["messages"][-1].content
 
