@@ -1,8 +1,8 @@
 from langchain_groq import ChatGroq
-from app.core.config import GROQ_API_KEY
+from app.core.config import GEMINI_API_KEY
 
 llm = ChatGroq(
-    model       = 'openai/gpt-oss-120b',
-    api_key=GROQ_API_KEY,
+    model       = 'gemini-2.5-flash',
+    api_key=GEMINI_API_KEY,
     temperature = 0
     )

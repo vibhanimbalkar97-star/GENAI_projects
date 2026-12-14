@@ -1,5 +1,6 @@
 # LLM Providers
 langchain-groq
+langchain-google-genai
 
 # Core LLM + LangChain ecosystem
 langchain>=0.2.0
