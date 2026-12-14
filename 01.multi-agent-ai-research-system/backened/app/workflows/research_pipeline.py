@@ -27,7 +27,7 @@ def run_research_pipeline(topic : str, emit) -> dict:
         print("DEBUG: Search messages:", search_result["messages"])
     except Exception as e:
         print("DEBUG: SEARCH AGENT ERROR:", repr(e))
-    raise
+        raise
 
     state['search_results'] = search_result["messages"][-1].content
 
