@@ -13,19 +13,13 @@ def run_research_pipeline(topic : str, emit) -> dict:
         "agent": "search",
         "status": "running"
     })
-    print("DEBUG 1: Search Agent starting", flush=True)
     search_agent   = build_search_agent()
     
     search_result = search_agent.invoke({
             "messages" : [("user", f"Find recent, reliable and detailed information about: {topic}")]
         })
-
-    print("DEBUG 2: Search Agent invoked successfully", flush=True)
     
     state['search_results'] = search_result["messages"][-1].content
-    print("DEBUG 3: COMPLETE SEARCH OUTPUT:", flush=True)
-    print(state["search_results"], flush=True)
-    
 
     emit({
         "type": "status",
