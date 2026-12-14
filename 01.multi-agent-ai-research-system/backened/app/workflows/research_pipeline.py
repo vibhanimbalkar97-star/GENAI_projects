@@ -17,14 +17,17 @@ def run_research_pipeline(topic : str, emit) -> dict:
     search_agent   = build_search_agent()
 
     print("DEBUG: Search Agent started")
-    print("DEBUG: Search tool schema:", web_search.args_schema.model_json_schema())
+    
+    try:
+        search_result = search_agent.invoke({
+            "messages" : [("user", f"Find recent, reliable and detailed information about: {topic}")]
+        })
 
-    search_result = search_agent.invoke({
-        "messages" : [("user", f"Find recent, reliable and detailed information about: {topic}")]
-    })
-
-    print("DEBUG: Search Agent completed")
-    print("DEBUG: Search messages:", search_result["messages"])
+        print("DEBUG: Search Agent completed")
+        print("DEBUG: Search messages:", search_result["messages"])
+    except Exception as e:
+        print("DEBUG: SEARCH AGENT ERROR:", repr(e))
+    raise
 
     state['search_results'] = search_result["messages"][-1].content
 
