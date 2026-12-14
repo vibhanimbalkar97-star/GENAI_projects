@@ -13,18 +13,19 @@ def run_research_pipeline(topic : str, emit) -> dict:
         "agent": "search",
         "status": "running"
     })
-
+    print("DEBUG 1: Search Agent starting", flush=True)
     search_agent   = build_search_agent()
     
     search_result = search_agent.invoke({
             "messages" : [("user", f"Find recent, reliable and detailed information about: {topic}")]
         })
 
-    
+    print("DEBUG 2: Search Agent invoked successfully", flush=True)
     
     state['search_results'] = search_result["messages"][-1].content
-
-    print("SEARCH URLS:", state["search_results"])
+    print("DEBUG 3: COMPLETE SEARCH OUTPUT:", flush=True)
+    print(state["search_results"], flush=True)
+    
 
     emit({
         "type": "status",
@@ -69,14 +70,7 @@ def run_research_pipeline(topic : str, emit) -> dict:
         f"DETAILED SCRAPED CONTENT : \n {state['scraped_content']}"
     )
 
-    print("DEBUG: SEARCH RESULTS:")
-    print(state["search_results"])
-
-    print("DEBUG: SCRAPED CONTENT:")
-    print(state["scraped_content"])
-
-    print("DEBUG: DATA SENT TO WRITER:")
-    print(research_combined)
+ 
 
     state['report'] = writer_chain.invoke({
         "topic"    : topic,
