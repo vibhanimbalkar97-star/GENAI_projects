@@ -1,7 +1,7 @@
-from langchain_groq import ChatGroq
+from langchain_google_genai import ChatGoogleGenerativeAI
 from app.core.config import GEMINI_API_KEY
 
-llm = ChatGroq(
+llm = ChatGoogleGenerativeAI(
     model       = 'gemini-2.5-flash',
     api_key=GEMINI_API_KEY,
     temperature = 0
